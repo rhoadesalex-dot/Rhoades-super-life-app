@@ -1,87 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Map | Illinois College</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">Illinois College</a>
-    <nav>
-      <a href="index.html">Events</a>
-      <a href="Dining.html">Dining</a>
-      <a href="Map.html" aria-current="page">Map</a>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-md site-nav" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Illinois College</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav nav-pills ms-md-4 gap-md-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="Dining.html">Dining</a></li>
+            <li class="nav-item"><a class="nav-link active" href="Map.html" aria-current="page">Map</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <h1>Campus Map</h1>
+  <main id="main" class="container py-3">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+      <h1 class="mb-0">Campus Map</h1>
+      <img class="page-art" src="img/map.svg" width="160" height="80" alt="Illustration of a folded map with a location pin">
+    </div>
 
-    <form class="search-row" id="map-search">
-      <input type="search" id="q" placeholder="Search campus" aria-label="Search campus">
-      <button type="submit">Search</button>
-    </form>
+    <search>
+      <form class="row g-2" id="map-search">
+        <div class="col">
+          <label for="q" class="visually-hidden">Search campus</label>
+          <input type="search" class="form-control" id="q" placeholder="Search campus">
+        </div>
+        <div class="col-auto"><button type="submit" class="btn btn-primary">Search</button></div>
+      </form>
+    </search>
 
-    <div class="two-col map-layout">
-      <div>
+    <div class="row g-4 mt-0">
+      <section class="col-md-7 col-lg-8" aria-labelledby="map-heading">
+        <h2 class="visually-hidden" id="map-heading">Map</h2>
         <iframe class="map" id="map" title="Map of Illinois College" loading="lazy"
           src="https://maps.google.com/maps?q=Illinois%20College%2C%20Jacksonville%20IL&z=16&output=embed"></iframe>
-        <p><a href="https://www.ic.edu/sites/default/files/media/081822_campusmap.pdf">Official campus map (PDF)</a></p>
-      </div>
+        <a href="https://www.ic.edu/sites/default/files/media/081822_campusmap.pdf">Official campus map (PDF)</a>
+      </section>
 
-      <aside>
-        <h2>Places of Interest</h2>
-        <ul class="list" id="places">
-          <li><button type="button">Barnes House</button></li>
-          <li><button type="button">Baxter Hall</button></li>
-          <li><button type="button">Becker Center for Teacher Education</button></li>
-          <li><button type="button">Beecher Hall</button></li>
-          <li><button type="button">Bellatti Tennis Complex</button></li>
-          <li><button type="button">Bruner Fitness and Recreation Center</button></li>
-          <li><button type="button">Caine Student Center</button></li>
-          <li><button type="button">Campus Houses</button></li>
-          <li><button type="button">Campus Services Building</button></li>
-          <li><button type="button">Center for Global Studies</button></li>
-          <li><button type="button">College Avenue Apartments</button></li>
-          <li><button type="button">College Avenue Subs</button></li>
-          <li><button type="button">Crampton Hall</button></li>
-          <li><button type="button">Crispin Hall</button></li>
-          <li><button type="button">Cummings Dining Hall</button></li>
-          <li><button type="button">Ellis Hall</button></li>
-          <li><button type="button">England Stadium</button></li>
-          <li><button type="button">Fayerweather House</button></li>
-          <li><button type="button">Gardner Hall</button></li>
-          <li><button type="button">Green Athletic Field</button></li>
-          <li><button type="button">Greene Hall</button></li>
-          <li><button type="button">IC Store</button></li>
-          <li><button type="button">Jessica Kamp Softball Field</button></li>
-          <li><button type="button">Joe Brooks Baseball Field</button></li>
-          <li><button type="button">Kirby Learning Center</button></li>
-          <li><button type="button">Lincoln Hall</button></li>
-          <li><button type="button">McGaw Fine Arts Center</button></li>
-          <li><button type="button">Mundinger Hall</button></li>
-          <li><button type="button">Octagon House</button></li>
-          <li><button type="button">Office of Accounting Services</button></li>
-          <li><button type="button">Office of Development and Alumni Engagement</button></li>
-          <li><button type="button">Office of Information Technology</button></li>
-          <li><button type="button">Parker Science Building</button></li>
-          <li><button type="button">Pixley Hall</button></li>
-          <li><button type="button">Rammelkamp Chapel</button></li>
-          <li><button type="button">Schewe Library</button></li>
-          <li><button type="button">Smith House</button></li>
-          <li><button type="button">Starbucks</button></li>
-          <li><button type="button">Sturtevant Hall</button></li>
-          <li><button type="button">Tanner Hall</button></li>
-          <li><button type="button">Turner Hall</button></li>
-          <li><button type="button">Ware Family Track</button></li>
-          <li><button type="button">Whipple Hall</button></li>
+      <aside class="col-md-5 col-lg-4">
+        <h2 class="h5">Places of Interest</h2>
+        <ul class="list-group list" id="places">
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Barnes House</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Baxter Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Becker Center for Teacher Education</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Beecher Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Bellatti Tennis Complex</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Bruner Fitness and Recreation Center</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Caine Student Center</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Campus Houses</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Campus Services Building</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Center for Global Studies</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">College Avenue Apartments</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">College Avenue Subs</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Crampton Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Crispin Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Cummings Dining Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Ellis Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">England Stadium</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Fayerweather House</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Gardner Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Green Athletic Field</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Greene Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">IC Store</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Jessica Kamp Softball Field</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Joe Brooks Baseball Field</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Kirby Learning Center</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Lincoln Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">McGaw Fine Arts Center</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Mundinger Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Octagon House</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Office of Accounting Services</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Office of Development and Alumni Engagement</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Office of Information Technology</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Parker Science Building</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Pixley Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Rammelkamp Chapel</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Schewe Library</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Smith House</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Starbucks</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Sturtevant Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Tanner Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Turner Hall</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Ware Family Track</button></li>
+          <li class="list-group-item p-0"><button type="button" class="list-group-item list-group-item-action border-0 py-3" aria-pressed="false">Whipple Hall</button></li>
         </ul>
-        <p id="no-places" hidden>No places match.</p>
+        <p id="no-places" role="status" hidden>No places match.</p>
       </aside>
     </div>
   </main>
-
  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/scripts.js"></script>
 </body>
+</html>

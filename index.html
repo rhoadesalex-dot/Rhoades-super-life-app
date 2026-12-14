@@ -2,130 +2,197 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Events | Illinois College</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">Illinois College</a>
-    <nav>
-      <a href="index.html" aria-current="page">Events</a>
-      <a href="Dining.html">Dining</a>
-      <a href="Map.html">Map</a>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-md site-nav" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Illinois College</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav nav-pills ms-md-4 gap-md-2">
+            <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="Dining.html">Dining</a></li>
+            <li class="nav-item"><a class="nav-link" href="Map.html">Map</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <h1>Current Events</h1>
-
-    <form class="search-row" id="event-search">
-      <input type="search" id="q" placeholder="Search events" aria-label="Search events">
-      <select id="category" aria-label="Category">
-        <option value="">All categories</option>
-        <option>Academic</option>
-        <option>Admission</option>
-        <option>Arts</option>
-      </select>
-      <button type="submit">Search</button>
-    </form>
-
-    <div class="pill-row">
-      <button type="button" data-range="week" aria-pressed="false">Week</button>
-      <button type="button" data-range="term" aria-pressed="false">Term</button>
-      <input type="date" id="date" aria-label="Date">
+  <main id="main" class="container py-3">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+      <h1 class="mb-0">Current Events</h1>
+      <img class="page-art" src="img/events.svg" width="160" height="80" alt="Illustration of a calendar">
     </div>
 
-    <div class="two-col events-layout">
-      <section class="stack" id="events" aria-label="Current events">
-        <article class="box event" data-start="2026-12-14" data-end="2026-12-18" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Fall final exams</a></h2>
-          <p>Mon, Dec 14, 2026 to Fri, Dec 18, 2026<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2026-12-18" data-end="2027-01-18" data-category="Academic">
-          <h2><a href="https://www.ic.edu/event/semester-break-december-18-january-18">Semester break</a></h2>
-          <p>Fri, Dec 18, 2026 to Mon, Jan 18, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-01-18" data-end="2027-01-18" data-category="Admission">
-          <h2><a href="https://www.ic.edu/event/discover-ic-day-january-18">Discover IC Day</a></h2>
-          <p>Mon, Jan 18, 2027, 10:30 AM<br>Illinois College · Admission</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-01-18" data-end="2027-01-18" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Advising Day</a></h2>
-          <p>Mon, Jan 18, 2027, 1 to 4 PM<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-01-19" data-end="2027-01-19" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Spring classes begin</a></h2>
-          <p>Tue, Jan 19, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-01-30" data-end="2027-01-30" data-category="Arts">
-          <h2><a href="https://www.ic.edu/event/fine-arts-series-instanpitta">Fine Arts Series: Instanpitta</a></h2>
-          <p>Sat, Jan 30, 2027, 7:30 PM<br>Rammelkamp Chapel · Arts</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-02-19" data-end="2027-02-19" data-category="Arts">
-          <h2><a href="https://www.ic.edu/event/fine-arts-series-david-jonies">Fine Arts Series: David Jonies</a></h2>
-          <p>Fri, Feb 19, 2027, 7:30 PM<br>Rammelkamp Chapel · Arts</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-03-05" data-end="2027-03-14" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Spring break</a></h2>
-          <p>Fri, Mar 5, 2027 to Sun, Mar 14, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-03-20" data-end="2027-03-20" data-category="Arts">
-          <h2><a href="https://www.ic.edu/event/fine-arts-series-nois-saxophone-quartet-0">Fine Arts Series: ~NOIS Saxophone Quartet</a></h2>
-          <p>Sat, Mar 20, 2027, 7:30 PM<br>Rammelkamp Chapel · Arts</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-03-25" data-end="2027-03-28" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Easter break</a></h2>
-          <p>Thu, Mar 25, 2027 to Sun, Mar 28, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-04-04" data-end="2027-04-04" data-category="Arts">
-          <h2><a href="https://www.ic.edu/event/fine-arts-series-lyyra">Fine Arts Series: LYYRA</a></h2>
-          <p>Sun, Apr 4, 2027, 3:00 PM<br>Rammelkamp Chapel · Arts</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-04-23" data-end="2027-04-23" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Celebration of Excellence</a></h2>
-          <p>Fri, Apr 23, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-05-03" data-end="2027-05-07" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Spring final exams</a></h2>
-          <p>Mon, May 3, 2027 to Fri, May 7, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <article class="box event" data-start="2027-05-09" data-end="2027-05-09" data-category="Academic">
-          <h2><a href="https://www.ic.edu/academics/calendar">Commencement</a></h2>
-          <p>Sun, May 9, 2027<br>Academic</p>
-          <button type="button" class="save" aria-pressed="false">Save</button>
-        </article>
-        <p id="no-events" hidden>No events match.</p>
+    <search>
+      <form class="row g-2" id="event-search">
+        <div class="col-12 col-md">
+          <label for="q" class="visually-hidden">Search events</label>
+          <input type="search" class="form-control" id="q" placeholder="Search events">
+        </div>
+        <div class="col-8 col-md-auto">
+          <label for="category" class="visually-hidden">Category</label>
+          <select class="form-select" id="category">
+            <option value="">All categories</option>
+            <option>Academic</option>
+            <option>Admission</option>
+            <option>Arts</option>
+          </select>
+        </div>
+        <div class="col-4 col-md-auto d-grid">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+    </search>
+
+    <div class="d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by time">
+      <button type="button" class="btn btn-outline-primary rounded-pill" data-range="week" aria-pressed="false">Week</button>
+      <button type="button" class="btn btn-outline-primary rounded-pill" data-range="term" aria-pressed="false">Term</button>
+      <label for="date" class="visually-hidden">Date</label>
+      <input type="date" class="form-control w-auto" id="date">
+    </div>
+
+    <div class="row g-4 mt-0">
+      <section class="col-lg-8" aria-labelledby="events-heading">
+        <h2 id="events-heading" class="visually-hidden">Event list</h2>
+        <div id="events" class="scroll-panel d-flex flex-column gap-3" tabindex="0" role="region" aria-label="Events, scrollable">
+          <article class="card event" data-start="2026-12-14" data-end="2026-12-18" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Fall final exams</a></h3>
+              <p class="card-text">Mon, Dec 14, 2026 to Fri, Dec 18, 2026<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2026-12-18" data-end="2027-01-18" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/event/semester-break-december-18-january-18">Semester break</a></h3>
+              <p class="card-text">Fri, Dec 18, 2026 to Mon, Jan 18, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-01-18" data-end="2027-01-18" data-category="Admission">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/event/discover-ic-day-january-18">Discover IC Day</a></h3>
+              <p class="card-text">Mon, Jan 18, 2027, 10:30 AM<br>Illinois College · Admission</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-01-18" data-end="2027-01-18" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Advising Day</a></h3>
+              <p class="card-text">Mon, Jan 18, 2027, 1 to 4 PM<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-01-19" data-end="2027-01-19" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Spring classes begin</a></h3>
+              <p class="card-text">Tue, Jan 19, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-01-30" data-end="2027-01-30" data-category="Arts">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/event/fine-arts-series-instanpitta">Fine Arts Series: Instanpitta</a></h3>
+              <p class="card-text">Sat, Jan 30, 2027, 7:30 PM<br>Rammelkamp Chapel · Arts</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-02-19" data-end="2027-02-19" data-category="Arts">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/event/fine-arts-series-david-jonies">Fine Arts Series: David Jonies</a></h3>
+              <p class="card-text">Fri, Feb 19, 2027, 7:30 PM<br>Rammelkamp Chapel · Arts</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-03-05" data-end="2027-03-14" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Spring break</a></h3>
+              <p class="card-text">Fri, Mar 5, 2027 to Sun, Mar 14, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-03-20" data-end="2027-03-20" data-category="Arts">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/event/fine-arts-series-nois-saxophone-quartet-0">Fine Arts Series: ~NOIS Saxophone Quartet</a></h3>
+              <p class="card-text">Sat, Mar 20, 2027, 7:30 PM<br>Rammelkamp Chapel · Arts</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-03-25" data-end="2027-03-28" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Easter break</a></h3>
+              <p class="card-text">Thu, Mar 25, 2027 to Sun, Mar 28, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-04-04" data-end="2027-04-04" data-category="Arts">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/event/fine-arts-series-lyyra">Fine Arts Series: LYYRA</a></h3>
+              <p class="card-text">Sun, Apr 4, 2027, 3:00 PM<br>Rammelkamp Chapel · Arts</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-04-23" data-end="2027-04-23" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Celebration of Excellence</a></h3>
+              <p class="card-text">Fri, Apr 23, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-05-03" data-end="2027-05-07" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Spring final exams</a></h3>
+              <p class="card-text">Mon, May 3, 2027 to Fri, May 7, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card event" data-start="2027-05-09" data-end="2027-05-09" data-category="Academic">
+            <div class="card-body">
+              <h3 class="card-title h5"><a href="https://www.ic.edu/academics/calendar">Commencement</a></h3>
+              <p class="card-text">Sun, May 9, 2027<br>Academic</p>
+              <button type="button" class="btn btn-outline-primary btn-sm save" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <p id="no-events" role="status" hidden>No events match.</p>
+        </div>
       </section>
 
-      <aside class="stack">
-        <section class="box">
-          <h2>Weather</h2>
-          <p class="temp" id="temp">--&deg;</p>
-          <p id="weather-note">Jacksonville, IL</p>
-        </section>
-        <section class="box">
-          <h2>Saved Events</h2>
-          <ul id="saved"></ul>
-        </section>
+      <aside class="col-lg-4">
+        <div class="row g-3">
+          <section class="col-md-6 col-lg-12">
+            <div class="card accent h-100"><div class="card-body">
+              <h2 class="h5">Weather</h2>
+              <div aria-live="polite">
+                <p class="display-6 mb-1" id="temp">--&deg;</p>
+                <p class="mb-1" id="weather-note">Loading weather</p>
+              </div>
+              <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a></small>
+            </div></div>
+          </section>
+          <section class="col-md-6 col-lg-12">
+            <div class="card accent h-100"><div class="card-body">
+              <h2 class="h5">Saved Events</h2>
+              <ul id="saved" class="mb-0" aria-live="polite"></ul>
+            </div></div>
+          </section>
+        </div>
       </aside>
     </div>
   </main>
 
-  <script src="js/config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <script src="js/scripts.js"></script>
 </body>
 </html>

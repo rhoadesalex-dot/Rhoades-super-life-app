@@ -1,3 +1,4 @@
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const press = (buttons, active) =>
@@ -67,14 +68,14 @@ if ($("#events")) {
       return li;
     }));
     cards.forEach((card) => {
-      const on = saved.includes(card.querySelector("h2").textContent);
+      const on = saved.includes(card.querySelector("h3").textContent);
       const button = card.querySelector(".save");
       button.textContent = on ? "Saved" : "Save";
       button.setAttribute("aria-pressed", on);
     });
   }
   cards.forEach((card) => card.querySelector(".save").addEventListener("click", () => {
-    const title = card.querySelector("h2").textContent;
+    const title = card.querySelector("h3").textContent;
     saved = saved.includes(title) ? saved.filter((t) => t !== title) : [...saved, title];
     store("savedEvents", saved);
     showSaved();
@@ -85,7 +86,7 @@ if ($("#events")) {
   loadWeather();
 }
 
-// ---------- Weather (Open-Meteo, no API key needed) ----------
+// ---------- Weather ----------
 function describe(code) {
   if (code === 0) return "Clear";
   if (code <= 2) return "Partly cloudy";

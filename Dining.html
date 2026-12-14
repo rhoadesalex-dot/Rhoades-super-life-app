@@ -2,47 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dining | Illinois College</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">Illinois College</a>
-    <nav>
-      <a href="index.html">Events</a>
-      <a href="Dining.html" aria-current="page">Dining</a>
-      <a href="Map.html">Map</a>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-md site-nav" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Illinois College</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav nav-pills ms-md-4 gap-md-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link active" href="Dining.html" aria-current="page">Dining</a></li>
+            <li class="nav-item"><a class="nav-link" href="Map.html">Map</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <h1>Dining</h1>
-
-    <div class="pill-row" role="group" aria-label="Meal selection">
-      <button type="button" data-meal="breakfast" aria-pressed="false">Breakfast</button>
-      <button type="button" data-meal="lunch" aria-pressed="false">Lunch</button>
-      <button type="button" data-meal="dinner" aria-pressed="false">Dinner</button>
+  <main id="main" class="container py-3">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+      <h1 class="mb-0">Dining</h1>
+      <img class="page-art" src="img/dining.svg" width="160" height="80" alt="Illustration of a plate with a fork and knife">
     </div>
 
-    <div class="two-col dining-layout">
-      <section class="stack" aria-label="Locations">
-        <h2>Locations</h2>
-        <button type="button" class="box location" data-meals="breakfast lunch dinner" data-name="Cummings Dining Hall" data-hours="Monday to Friday: 7 a.m. to 8 p.m.|Saturday and Sunday: 11 a.m. to 7 p.m.">Cummings Dining Hall</button>
-        <button type="button" class="box location" data-meals="breakfast lunch dinner" data-name="Honest Abe Coffee" data-hours="Monday to Friday: 7 a.m. to 3 p.m.|Sunday to Thursday: 7 p.m. to 10 p.m.|Saturday: closed">Honest Abe Coffee</button>
-        <button type="button" class="box location" data-meals="lunch" data-name="College Ave. Subs" data-hours="Monday to Friday: 11 a.m. to 4 p.m.|Saturday and Sunday: closed">College Ave. Subs</button>
+    <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Meal selection">
+      <button type="button" class="btn btn-outline-primary rounded-pill" data-meal="breakfast" aria-pressed="false">Breakfast</button>
+      <button type="button" class="btn btn-outline-primary rounded-pill" data-meal="lunch" aria-pressed="false">Lunch</button>
+      <button type="button" class="btn btn-outline-primary rounded-pill" data-meal="dinner" aria-pressed="false">Dinner</button>
+    </div>
+
+    <div class="row g-4">
+      <section class="col-md-4" aria-labelledby="locations-heading">
+        <h2 class="h5" id="locations-heading">Locations</h2>
+        <div class="list-group">
+          <button type="button" class="list-group-item list-group-item-action py-3 location" data-meals="breakfast lunch dinner" data-name="Cummings Dining Hall" data-hours="Monday to Friday: 7 a.m. to 8 p.m.|Saturday and Sunday: 11 a.m. to 7 p.m." aria-pressed="false">Cummings Dining Hall</button>
+          <button type="button" class="list-group-item list-group-item-action py-3 location" data-meals="breakfast lunch dinner" data-name="Honest Abe Coffee" data-hours="Monday to Friday: 7 a.m. to 3 p.m.|Sunday to Thursday: 7 p.m. to 10 p.m.|Saturday: closed" aria-pressed="false">Honest Abe Coffee</button>
+          <button type="button" class="list-group-item list-group-item-action py-3 location" data-meals="lunch" data-name="College Ave. Subs" data-hours="Monday to Friday: 11 a.m. to 4 p.m.|Saturday and Sunday: closed" aria-pressed="false">College Ave. Subs</button>
+        </div>
       </section>
 
-      <section class="box menu">
-        <h2 class="menu-title" id="location-name">Selected location</h2>
-        <div class="menu-body">
-          <ul id="hours"><li>Pick a location to see its hours.</li></ul>
-          <p><a href="https://dineoncampus.com/ic">See today's menu and current hours</a></p>
+      <section class="col-md-8" aria-labelledby="location-name">
+        <div class="card" aria-live="polite">
+          <h2 class="card-header h5 menu-title" id="location-name">Selected location</h2>
+          <div class="card-body menu-body">
+            <ul id="hours"><li>Pick a location to see its hours.</li></ul>
+            <p><a href="https://dineoncampus.com/ic">See today's menu and current hours</a></p>
+          </div>
         </div>
       </section>
     </div>
-  </main>
 
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <script src="js/scripts.js"></script>
 </body>
 </html>
