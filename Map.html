@@ -5,39 +5,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Map | Illinois College</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">Illinois College</a>
     <nav>
       <a href="index.html">Events</a>
-      <a href="dining.html">Dining</a>
-      <a href="map.html" aria-current="page">Map</a>
+      <a href="Dining.html">Dining</a>
+      <a href="Map.html" aria-current="page">Map</a>
     </nav>
   </header>
 
   <main>
     <h1>Campus Map</h1>
 
-    <form class="search-row">
-      <input type="search" placeholder="Search campus" aria-label="Search campus">
+    <form class="search-row" id="map-search">
+      <input type="search" id="q" placeholder="Search campus" aria-label="Search campus">
       <button type="submit">Search</button>
     </form>
 
     <div class="two-col map-layout">
-      <div class="box placeholder map">Campus map</div>
+      <div>
+        <iframe class="map" id="map" title="Map of Illinois College" loading="lazy"
+          src="https://maps.google.com/maps?q=Illinois%20College%2C%20Jacksonville%20IL&z=16&output=embed"></iframe>
+        <p><a href="https://www.ic.edu/sites/default/files/media/081822_campusmap.pdf">Official campus map (PDF)</a></p>
+      </div>
 
       <aside>
         <h2>Places of Interest</h2>
-        <ul class="list">
-          <li><button type="button">Place 1</button></li>
-          <li><button type="button">Place 2</button></li>
-          <li><button type="button">Place 3</button></li>
-          <li><button type="button">Place 4</button></li>
+        <ul class="list" id="places">
+          <li><button type="button">Barnes House</button></li>
+          <li><button type="button">Baxter Hall</button></li>
+          <li><button type="button">Becker Center for Teacher Education</button></li>
+          <li><button type="button">Beecher Hall</button></li>
+          <li><button type="button">Bellatti Tennis Complex</button></li>
+          <li><button type="button">Bruner Fitness and Recreation Center</button></li>
+          <li><button type="button">Caine Student Center</button></li>
+          <li><button type="button">Campus Houses</button></li>
+          <li><button type="button">Campus Services Building</button></li>
+          <li><button type="button">Center for Global Studies</button></li>
+          <li><button type="button">College Avenue Apartments</button></li>
+          <li><button type="button">College Avenue Subs</button></li>
+          <li><button type="button">Crampton Hall</button></li>
+          <li><button type="button">Crispin Hall</button></li>
+          <li><button type="button">Cummings Dining Hall</button></li>
+          <li><button type="button">Ellis Hall</button></li>
+          <li><button type="button">England Stadium</button></li>
+          <li><button type="button">Fayerweather House</button></li>
+          <li><button type="button">Gardner Hall</button></li>
+          <li><button type="button">Green Athletic Field</button></li>
+          <li><button type="button">Greene Hall</button></li>
+          <li><button type="button">IC Store</button></li>
+          <li><button type="button">Jessica Kamp Softball Field</button></li>
+          <li><button type="button">Joe Brooks Baseball Field</button></li>
+          <li><button type="button">Kirby Learning Center</button></li>
+          <li><button type="button">Lincoln Hall</button></li>
+          <li><button type="button">McGaw Fine Arts Center</button></li>
+          <li><button type="button">Mundinger Hall</button></li>
+          <li><button type="button">Octagon House</button></li>
+          <li><button type="button">Office of Accounting Services</button></li>
+          <li><button type="button">Office of Development and Alumni Engagement</button></li>
+          <li><button type="button">Office of Information Technology</button></li>
+          <li><button type="button">Parker Science Building</button></li>
+          <li><button type="button">Pixley Hall</button></li>
+          <li><button type="button">Rammelkamp Chapel</button></li>
+          <li><button type="button">Schewe Library</button></li>
+          <li><button type="button">Smith House</button></li>
+          <li><button type="button">Starbucks</button></li>
+          <li><button type="button">Sturtevant Hall</button></li>
+          <li><button type="button">Tanner Hall</button></li>
+          <li><button type="button">Turner Hall</button></li>
+          <li><button type="button">Ware Family Track</button></li>
+          <li><button type="button">Whipple Hall</button></li>
         </ul>
+        <p id="no-places" hidden>No places match.</p>
       </aside>
     </div>
   </main>
+
+  <footer>Unofficial student project, not affiliated with Illinois College. Information copied from college pages in December 2026; check <a href="https://www.ic.edu">ic.edu</a> for changes.</footer>
+
+  <script src="js/scripts.js"></script>
 </body>
-</html>

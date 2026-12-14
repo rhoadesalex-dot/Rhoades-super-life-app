@@ -1,4 +1,3 @@
-100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,8 +11,8 @@
     <a class="brand" href="index.html">Illinois College</a>
     <nav>
       <a href="index.html">Events</a>
-      <a href="dining.html" aria-current="page">Dining</a>
-      <a href="map.html">Map</a>
+      <a href="Dining.html" aria-current="page">Dining</a>
+      <a href="Map.html">Map</a>
     </nav>
   </header>
 
@@ -21,24 +20,31 @@
     <h1>Dining</h1>
 
     <div class="pill-row" role="group" aria-label="Meal selection">
-      <button type="button">Breakfast</button>
-      <button type="button">Lunch</button>
-      <button type="button">Dinner</button>
+      <button type="button" data-meal="breakfast" aria-pressed="false">Breakfast</button>
+      <button type="button" data-meal="lunch" aria-pressed="false">Lunch</button>
+      <button type="button" data-meal="dinner" aria-pressed="false">Dinner</button>
     </div>
 
     <div class="two-col dining-layout">
       <section class="stack" aria-label="Locations">
         <h2>Locations</h2>
-        <button type="button" class="box">Location 1</button>
-        <button type="button" class="box">Location 2</button>
-        <button type="button" class="box">Location 3</button>
+        <button type="button" class="box location" data-meals="breakfast lunch dinner" data-name="Cummings Dining Hall" data-hours="Monday to Friday: 7 a.m. to 8 p.m.|Saturday and Sunday: 11 a.m. to 7 p.m.">Cummings Dining Hall</button>
+        <button type="button" class="box location" data-meals="breakfast lunch dinner" data-name="Honest Abe Coffee" data-hours="Monday to Friday: 7 a.m. to 3 p.m.|Sunday to Thursday: 7 p.m. to 10 p.m.|Saturday: closed">Honest Abe Coffee</button>
+        <button type="button" class="box location" data-meals="lunch" data-name="College Ave. Subs" data-hours="Monday to Friday: 11 a.m. to 4 p.m.|Saturday and Sunday: closed">College Ave. Subs</button>
       </section>
 
       <section class="box menu">
-        <h2 class="menu-title">Selected location</h2>
-        <div class="placeholder">Menu</div>
+        <h2 class="menu-title" id="location-name">Selected location</h2>
+        <div class="menu-body">
+          <ul id="hours"><li>Pick a location to see its hours.</li></ul>
+          <p><a href="https://dineoncampus.com/ic">See today's menu and current hours</a></p>
+        </div>
       </section>
     </div>
   </main>
+
+  <footer>Unofficial student project, not affiliated with Illinois College. Information copied from college pages in December 2026; check <a href="https://www.ic.edu">ic.edu</a> for changes.</footer>
+
+  <script src="js/scripts.js"></script>
 </body>
 </html>
