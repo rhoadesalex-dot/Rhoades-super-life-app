@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Illinois College</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Illinois College</a>
+    <nav>
+      <a href="index.html" aria-current="page">Events</a>
+      <a href="dining.html">Dining</a>
+      <a href="map.html">Map</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Current Events</h1>
+
+    <form class="search-row">
+      <input type="search" placeholder="Search events" aria-label="Search events">
+      <select aria-label="Category">
+        <option>Categories</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="pill-row">
+      <button type="button">Week</button>
+      <button type="button">Term</button>
+      <button type="button">Date</button>
+    </div>
+
+    <div class="two-col events-layout">
+      <section class="stack" aria-label="Current events">
+        <article class="box event">Event title and details</article>
+        <article class="box event">Event title and details</article>
+        <article class="box event">Event title and details</article>
+      </section>
+
+      <aside class="stack">
+        <section class="box">
+          <h2>Weather</h2>
+          <p class="temp">--&deg;</p>
+          <!-- TODO: fill in from the Weatherstack API -->
+        </section>
+        <section class="box">
+          <h2>Saved Events</h2>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
