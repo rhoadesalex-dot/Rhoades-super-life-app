@@ -1,5 +1,3 @@
-const WEATHERSTACK_KEY = "257c812b3878acebe6b56858f5a1b6c5";
-
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const press = (buttons, active) =>
@@ -87,39 +85,30 @@ if ($("#events")) {
   loadWeather();
 }
 
-// ---------- Weather (Weatherstack) ----------
+// ---------- Weather (Open-Meteo, no API key needed) ----------
+function describe(code) {
+  if (code === 0) return "Clear";
+  if (code <= 2) return "Partly cloudy";
+  if (code === 3) return "Overcast";
+  if (code <= 48) return "Fog";
+  if (code <= 57) return "Drizzle";
+  if (code <= 67) return "Rain";
+  if (code <= 77) return "Snow";
+  if (code <= 82) return "Rain showers";
+  if (code <= 86) return "Snow showers";
+  return "Thunderstorms";
+}
+
 async function loadWeather() {
-  const key = WEATHERSTACK_KEY;
-  if (!key) {
-    $("#weather-note").textContent = "Add your API key in js/scripts.js";
-    return;
-  }
-  // Reuse the last reading for 8 hours: the free plan allows 100 lookups a month
-  let weather = load("weather", null);
-  if (!weather || Date.now() - weather.saved > 8 * 60 * 60 * 1000) {
-    const path = "api.weatherstack.com/current?units=f&query=Jacksonville,Illinois&access_key=" +
-      encodeURIComponent(key);
-    for (const scheme of ["https://", "http://"]) {
-      try {
-        const data = await (await fetch(scheme + path)).json();
-        if (!data.current) continue;
-        weather = {
-          temp: data.current.temperature,
-          text: data.current.weather_descriptions[0],
-          saved: Date.now(),
-        };
-        store("weather", weather);
-        break;
-      } catch {}
-    }
-  }
-  if (!weather) {
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=39.73&longitude=-90.23" +
+    "&current=temperature_2m,weather_code&temperature_unit=fahrenheit";
+  try {
+    const { current } = await (await fetch(url)).json();
+    $("#temp").textContent = Math.round(current.temperature_2m) + "\u00B0F";
+    $("#weather-note").textContent = describe(current.weather_code) + " in Jacksonville, IL";
+  } catch {
     $("#weather-note").textContent = "Weather unavailable right now";
-    return;
   }
-  const time = new Date(weather.saved).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  $("#temp").textContent = weather.temp + "\u00B0F";
-  $("#weather-note").textContent = `${weather.text}, as of ${time}`;
 }
 
 // ---------- Dining ----------

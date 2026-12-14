@@ -1,4 +1,3 @@
-
 :root {
   --ink: #1f2430;
   --line: #c8ccd4;
@@ -20,7 +19,6 @@ body {
 h1 { font-size: 1.6rem; margin: 0 0 1rem; }
 h2 { font-size: 1.1rem; margin: 0; }
 
-/* Header (same on every page) */
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -37,7 +35,7 @@ nav a[aria-current="page"] { border-color: var(--accent); color: var(--accent); 
 
 main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
 
-/* Controls */
+
 input, select, button {
   font: inherit;
   color: inherit;
@@ -56,7 +54,6 @@ button:hover { border-color: var(--accent); }
 .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pill-row button { border-radius: 999px; }
 
-/* Layouts */
 .two-col { display: grid; gap: 2rem; margin-top: 2rem; align-items: start; }
 .events-layout { grid-template-columns: 2fr 1fr; }
 .map-layout    { grid-template-columns: 3fr 2fr; }
@@ -80,8 +77,21 @@ button.box { text-align: left; min-height: 4rem; }
 .menu-title { padding: 1rem; border-bottom: 1px solid var(--line); }
 .menu .placeholder { min-height: 340px; }
 
-/* Phones: one column */
 @media (max-width: 700px) {
   .site-header, main { padding-left: 1rem; padding-right: 1rem; }
   .two-col { grid-template-columns: 1fr; }
 }
+
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+.pill-row button[aria-pressed="true"], .save[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.event h2 { margin: 0; }
+.event p { margin: 0.25rem 0 0.75rem; }
+.save { padding: 0.25rem 0.9rem; }
+#saved { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.location[aria-pressed="true"] { border: 2px solid var(--accent); }
+.menu-body { padding: 1rem; min-height: 340px; }
+.map { display: block; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+.list { max-height: 420px; overflow-y: auto; }
+.list button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+footer { max-width: 1100px; margin: 0 auto; padding: 0 2rem 2rem; font-size: 0.85rem; color: #6b7280; }5rem; color: #6b7280; }
